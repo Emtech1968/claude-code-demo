@@ -36,5 +36,15 @@ def get_todo(todo_id):
     return jsonify(todo), 200
 
 
+@app.route("/todos/search", methods=["GET"])
+def search_todos():
+    """Return todos whose title contains the query keyword (case-insensitive)."""
+    q = request.args.get("q")
+    if q is None:
+        return jsonify({"error": "q parameter is required"}), 400
+    results = [t for t in todos if q.lower() in t["title"].lower()]
+    return jsonify(results), 200
+
+
 if __name__ == "__main__":
     app.run(debug=True)
