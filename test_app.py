@@ -68,3 +68,13 @@ class TestGetSingleTodo:
     def test_returns_404_for_missing_id(self, client):
         res = client.get("/todos/999")
         assert res.status_code == 404
+
+
+class TestHealth:
+    def test_returns_200(self, client):
+        res = client.get("/health")
+        assert res.status_code == 200
+
+    def test_returns_status_ok(self, client):
+        res = client.get("/health")
+        assert res.get_json() == {"status": "ok"}
