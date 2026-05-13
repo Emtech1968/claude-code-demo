@@ -59,6 +59,11 @@ class TestCreateTodo:
         titles = [t["title"] for t in res.get_json()]
         assert "Walk the dog" in titles
 
+    def test_missing_title_returns_400(self, client):
+        res = client.post("/todos", json={})
+        assert res.status_code == 400
+        assert res.get_json() == {"error": "title is required"}
+
 
 class TestGetSingleTodo:
     def test_returns_200_for_valid_id(self, client):

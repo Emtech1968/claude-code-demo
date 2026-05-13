@@ -20,7 +20,9 @@ def get_todos():
 def create_todo():
     """Create a new todo. Expects JSON body with 'title'."""
     global next_id
-    data = request.get_json()
+    data = request.get_json() or {}
+    if "title" not in data:
+        return jsonify({"error": "title is required"}), 400
     new_todo = {"id": next_id, "title": data["title"], "done": False}
     todos.append(new_todo)
     next_id += 1
